@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trợ lý Kháng sinh & Dược lâm sàng - TTYT Khu vực Hạ Hòa</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-light: #e8f1fa;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --good-bg: #dcfce7;
+      --good-text: #166534;
+      --var-bg: #fef9c3;
+      --var-text: #854d0e;
+      --no-bg: #fee2e2;
+      --no-text: #991b1b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 24px 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .org-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 4px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .subtitle {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      margin: 0;
+    }
+    .visit-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-align: right;
+    }
+    .visit-badge:hover { background: rgba(255, 255, 255, 0.22); }
+    .visit-row { display: flex; gap: 14px; align-items: center; }
+    .visit-num { font-size: 16px; font-weight: 700; color: #fde047; }
+    .visit-link { font-size: 11.5px; color: #bae6fd; margin-top: 4px; display: block; text-decoration: underline; }
+
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .tabs-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      padding: 0 16px;
+      gap: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 13px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { color: var(--primary); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 17px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    select:focus, input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(15,76,129,0.12); }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .pill.bug.active {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .selected-drugs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+    .drug-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .drug-chip button {
+      border: none;
+      background: transparent;
+      color: #dc2626;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+      padding: 0;
+    }
+
+    .alt-item {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fcfdfe;
+    }
+    .alt-item.warn { border-left-color: #d97706; background: #fffbeb; }
+    .alt-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+    .alt-title { font-size: 16px; font-weight: 700; color: var(--primary-dark); }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-iv { background: #dbeafe; color: #1e40af; }
+    .badge-po { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      margin-bottom: 12px;
+    }
+    .alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+    .alert-danger { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
+
+    .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 14px 0; }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 700; color: var(--primary); margin-top: 2px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .table-wrap { overflow-x: auto; }
+    .spec-good { background: var(--good-bg); color: var(--good-text); font-weight: 600; text-align: center; }
+    .spec-var { background: var(--var-bg); color: var(--var-text); font-weight: 600; text-align: center; }
+    .spec-no { background: var(--no-bg); color: var(--no-text); text-align: center; }
+
+    footer {
+      max-width: 1120px;
+      margin: 28px auto 40px;
+      padding: 16px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 13.5px;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .author-box { font-weight: 600; color: var(--primary-dark); }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Modal báo cáo truy cập */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .close-btn { border: none; background: #f1f5f9; border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="org-title">TRUNG TÂM Y TẾ KHU VỰC HẠ HÒA</div>
+      <h1>Trợ lý Kháng sinh &amp; Dược lâm sàng</h1>
+      <p class="subtitle">Thay thế kháng sinh theo phổ · Hiệu chỉnh liều thận &amp; cách pha · Phổ tác dụng · Tương tác Y-site · Dịch tễ kháng thuốc VN</p>
+    </div>
+    <div class="visit-badge" onclick="openReportModal()" title="Nhấn để xem báo cáo lượt truy cập chi tiết">
+      <div class="visit-row">
+        <div>
+          <div style="font-size:11.5px;opacity:0.85;">Tổng truy cập</div>
+          <div class="visit-num" id="hdrTotalVisits">0</div>
+        </div>
+        <div style="border-left:1px solid rgba(255,255,255,0.25);padding-left:14px;">
+          <div style="font-size:11.5px;opacity:0.85;">Hôm nay</div>
+          <div class="visit-num" id="hdrTodayVisits">0</div>
+        </div>
+      </div>
+      <span class="visit-link">Xem báo cáo thống kê →</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" data-tab="tab-alt" onclick="switchTab('tab-alt', this)">1. Thay thế kháng sinh</button>
+    <button class="tab-btn" data-tab="tab-dose" onclick="switchTab('tab-dose', this)">2. Tra liều, Thận &amp; Cách pha</button>
+    <button class="tab-btn" data-tab="tab-spec" onclick="switchTab('tab-spec', this)">3. Phổ kháng khuẩn</button>
+    <button class="tab-btn" data-tab="tab-inter" onclick="switchTab('tab-inter', this)">4. Tương tác &amp; Tương kỵ</button>
+    <button class="tab-btn" data-tab="tab-vn" onclick="switchTab('tab-vn', this)">5. Kháng thuốc tại VN</button>
+  </div>
+</nav>
+
+<main>
+  <!-- TAB 1: THAY THẾ KHÁNG SINH -->
+  <section id="tab-alt" class="tab-panel active">
+    <div class="card">
+      <h2>Phác đồ đang định dùng &amp; Bối cảnh lâm sàng</h2>
+      <div class="grid-2">
+        <div>
+          <label for="addDrugSelect">Thêm kháng sinh vào phác đồ hiện tại</label>
+          <div style="display:flex;gap:8px;">
+            <select id="addDrugSelect"></select>
+            <button class="btn" type="button" onclick="addRegimenDrug()">+ Thêm</button>
+          </div>
+          <div class="selected-drugs" id="selectedDrugsBox"></div>
+        </div>
+        <div>
+          <label for="siteSelect">Ổ nhiễm trùng / Giai đoạn bệnh</label>
+          <select id="siteSelect" onchange="renderAlternatives()">
+            <option value="other">Chưa rõ / Ổ nhiễm khác</option>
+            <option value="pneumonia">Viêm phổi (CAP / HAP / VAP)</option>
+            <option value="cystitis">Viêm bàng quang không biến chứng</option>
+            <option value="pyelo">Nhiễm khuẩn tiết niệu phức tạp / Viêm thận bể thận</option>
+            <option value="cns">Viêm màng não / Nhiễm khuẩn TKTW</option>
+            <option value="ia">Nhiễm khuẩn ổ bụng</option>
+            <option value="ssti">Nhiễm khuẩn da và mô mềm</option>
+            <option value="whitmore_init">Whitmore (Melioidosis): Giai đoạn tấn công</option>
+            <option value="whitmore_erad">Whitmore (Melioidosis): Giai đoạn duy trì</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div>
+          <label>Đường dùng thuốc thay thế mong muốn</label>
+          <div class="pill-group" id="routeFilter">
+            <div class="pill active" data-val="all" onclick="setPill('routeFilter', this)">Tất cả (IV &amp; Uống)</div>
+            <div class="pill" data-val="IV" onclick="setPill('routeFilter', this)">Tiêm truyền (IV)</div>
+            <div class="pill" data-val="PO" onclick="setPill('routeFilter', this)">Uống (Chuyển đổi IV→PO)</div>
+          </div>
+        </div>
+        <div>
+          <label>Tiền sử dị ứng Beta-lactam</label>
+          <div class="pill-group" id="allergyFilter">
+            <div class="pill active" data-val="none" onclick="setPill('allergyFilter', this)">Không dị ứng</div>
+            <div class="pill" data-val="pen" onclick="setPill('allergyFilter', this)">Dị ứng Penicillin nhẹ/trung bình</div>
+            <div class="pill" data-val="severe" onclick="setPill('allergyFilter', this)">Dị ứng Beta-lactam nặng (Sốc/SJS)</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label>Vi khuẩn mục tiêu cần phủ (Tự động chọn theo phác đồ gốc; chạm để bật/tắt thêm)</label>
+        <div class="pill-group" id="bugPills"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lựa chọn kháng sinh thay thế phù hợp</h2>
+      <div id="siteClinicalNote"></div>
+      <div id="altResults"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: TRA LIỀU, THẬN & CÁCH PHA -->
+  <section id="tab-dose" class="tab-panel">
+    <div class="card">
+      <h2>Thông số bệnh nhân &amp; Kháng sinh cần tra</h2>
+      <div class="grid-3">
+        <div>
+          <label for="doseDrugSelect">Chọn kháng sinh</label>
+          <select id="doseDrugSelect" onchange="calculateDosing()"></select>
+        </div>
+        <div>
+          <label for="ptAge">Tuổi (năm)</label>
+          <input type="number" id="ptAge" value="62" min="18" max="110" oninput="calculateDosing()" />
+        </div>
+        <div>
+          <label for="ptSex">Giới tính</label>
+          <select id="ptSex" onchange="calculateDosing()">
+            <option value="M">Nam</option>
+            <option value="F">Nữ</option>
+          </select>
+        </div>
+        <div>
+          <label for="ptWeight">Cân nặng thực tế (kg)</label>
+          <input type="number" id="ptWeight" value="60" min="25" max="250" oninput="calculateDosing()" />
+        </div>
+        <div>
+          <label for="ptHeight">Chiều cao (cm)</label>
+          <input type="number" id="ptHeight" value="165" min="120" max="220" oninput="calculateDosing()" />
+        </div>
+        <div>
+          <label for="ptScr">Creatinin huyết thanh</label>
+          <div style="display:flex;gap:6px;">
+            <input type="number" id="ptScr" value="110" step="0.1" min="0.1" oninput="calculateDosing()" />
+            <select id="scrUnit" style="width:110px;" onchange="calculateDosing()">
+              <option value="umol">µmol/L</option>
+              <option value="mg">mg/dL</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top:12px;">
+        <div>
+          <label for="rrtMode">Chế độ lọc máu</label>
+          <select id="rrtMode" onchange="calculateDosing()">
+            <option value="none">Không lọc máu</option>
+            <option value="hd">Thận nhân tạo ngắt quãng (IHD)</option>
+            <option value="crrt">Lọc máu liên tục (CRRT)</option>
+          </select>
+        </div>
+        <div>
+          <label for="infusionVol">Thể tích dịch pha truyền (mL)</label>
+          <input type="number" id="infusionVol" value="100" min="10" max="1000" oninput="calculateDosing()" />
+        </div>
+        <div>
+          <label for="dropFactor">Bộ dây truyền dịch</label>
+          <select id="dropFactor" onchange="calculateDosing()">
+            <option value="20">20 giọt/mL (Dây truyền thường)</option>
+            <option value="15">15 giọt/mL</option>
+            <option value="60">60 giọt/mL (Dây vi giọt)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="renalKpis"></div>
+    </div>
+
+    <div class="card" id="doseOutputCard"></div>
+  </section>
+
+  <!-- TAB 3: PHỔ KHÁNG KHUẨN -->
+  <section id="tab-spec" class="tab-panel">
+    <div class="card">
+      <h2>Ma trận phổ tác dụng nội tại của các kháng sinh thông dụng</h2>
+      <p style="font-size:13px;color:var(--muted);margin-top:0;">
+        <span class="badge" style="background:var(--good-bg);color:var(--good-text);">Phủ tốt</span>
+        <span class="badge" style="background:var(--var-bg);color:var(--var-text);">Thay đổi / Cần KSĐ</span>
+        <span class="badge" style="background:var(--no-bg);color:var(--no-text);">Không phủ / Đề kháng tự nhiên</span>
+        — Lưu ý: Tỷ lệ đề kháng thực tế tại Việt Nam có thể cao dù thuốc nằm trong phổ (xem Tab 5).
+      </p>
+      <div class="table-wrap">
+        <table id="spectrumTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: TƯƠNG TÁC & TƯƠNG KỴ -->
+  <section id="tab-inter" class="tab-panel">
+    <div class="card">
+      <h2>Tra cứu Tương tác thuốc &amp; Tương kỵ đường truyền (Y-site)</h2>
+      <div style="margin-bottom:14px;">
+        <input type="text" id="interSearch" placeholder="Tìm tên thuốc (VD: Vancomycin, Ceftriaxone, Calci, Linezolid, Pantoprazole, Meropenem...)" oninput="renderInteractions()" />
+      </div>
+      <div id="interactionList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: KHÁNG THUỐC TẠI VIỆT NAM -->
+  <section id="tab-vn" class="tab-panel">
+    <div class="card">
+      <h2>Dịch tễ đề kháng kháng sinh tại Việt Nam (Tổng hợp giám sát VINARES &amp; Bệnh viện)</h2>
+      <div class="alert-box alert-info">
+        Dữ liệu mang tính định hướng dịch tễ toàn quốc. Khi điều trị thực tế, luôn ưu tiên <strong>kháng sinh đồ riêng của Trung tâm Y tế Khu vực Hạ Hòa</strong> và tình trạng lâm sàng cụ thể của người bệnh.
+      </div>
+      <div style="margin-bottom:14px;">
+        <label for="vnBugSelect">Chọn căn nguyên vi khuẩn trọng điểm</label>
+        <select id="vnBugSelect" onchange="renderVnResistance()"></select>
+      </div>
+      <div id="vnResContent"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div>
+    <div class="author-box">Phát triển bởi DS. Nguyễn Vũ Thu Hoài</div>
+    <div style="font-size:12.5px;color:#64748b;">Bộ phận Dược lâm sàng · Trung tâm Y tế Khu vực Hạ Hòa · Tài liệu tham khảo: Dược thư QGVN, Sanford Guide, IDSA AMR</div>
+  </div>
+  <div style="text-align:right;">
+    <div>Lượt truy cập thiết bị này: <strong id="ftrVisits">0</strong></div>
+    <button class="btn btn-outline" style="margin-top:6px;padding:6px 12px;font-size:12.5px;" onclick="openReportModal()">Báo cáo thống kê truy cập</button>
+  </div>
+</footer>
+
+<!-- MODAL BÁO CÁO LƯỢT TRUY CẬP -->
+<div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 style="margin:0;color:var(--primary-dark);">Báo cáo Thống kê Lượt truy cập</h3>
+      <button class="close-btn" onclick="closeReportModal()">✕ Đóng</button>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:0;">
+      Đơn vị: <strong>TRUNG TÂM Y TẾ KHU VỰC HẠ HÒA</strong> · Phụ trách chuyên môn: <strong>DS. Nguyễn Vũ Thu Hoài</strong>
+    </p>
+    <div class="kpi-row" id="modalKpis"></div>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Thống kê theo ngày gần đây</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Ngày</th><th>Số lượt truy cập</th><th>Ghi chú</th></tr>
+        </thead>
+        <tbody id="dailyReportBody"></tbody>
+      </table>
+    </div>
+    <h4 style="margin:14px 0 8px;font-size:14px;">Tần suất sử dụng các phân hệ</h4>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Phân hệ chuyên môn</th><th>Lượt mở</th></tr>
+        </thead>
+        <tbody id="tabReportBody"></tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:#64748b;margin-top:12px;">
+      * Số liệu được ghi nhận tự động trên trình duyệt thiết bị sử dụng (<code>localStorage</code>).
+    </p>
+  </div>
+</div>
+
+<script>
+const BUGS = [
+  { id: 'mssa', label: 'MSSA (Tụ cầu nhạy Methicillin)' },
+  { id: 'mrsa', label: 'MRSA (Tụ cầu kháng Methicillin)' },
+  { id: 'strep', label: 'Streptococcus / Phế cầu' },
+  { id: 'entero', label: 'Enterococcus faecalis' },
+  { id: 'ecoli', label: 'E. coli / Klebsiella (Thường)' },
+  { id: 'esbl', label: 'Enterobacterales sinh ESBL' },
+  { id: 'cre', label: 'Vi khuẩn kháng Carbapenem (CRE)' },
+  { id: 'pseudo', label: 'Pseudomonas aeruginosa' },
+  { id: 'acineto', label: 'Acinetobacter baumannii' },
+  { id: 'atyp', label: 'Vi khuẩn không điển hình' },
+  { id: 'anaer', label: 'Vi khuẩn kỵ khí' },
+  { id: 'burk', label: 'Burkholderia pseudomallei (Whitmore)' }
+];
+
+const DRUGS = [
+  {
+    id: 'amox_clav', name: 'Amoxicillin / Clavulanate', routes: ['IV', 'PO'], class: 'pen',
+    bugs: ['mssa', 'strep', 'entero', 'ecoli', 'anaer'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'G', ecoli:'G', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'G', burk:'V' },
+    doseNormal: 'IV: 1.2 g mỗi 8 giờ | Uống: 875/125 mg mỗi 12 giờ (hoặc 500/125 mg mỗi 8 giờ)',
+    doseRenal: 'CrCl 10–30 mL/phút: 1.2 g tải, sau đó 600 mg mỗi 12 giờ (Uống: 500/125 mg mỗi 12 giờ). CrCl < 10: 600 mg mỗi 24 giờ.',
+    doseRrt: 'IHD: 600 mg mỗi 24 giờ, bổ sung 1 liều sau lọc máu. CRRT: 1.2 g mỗi 8–12 giờ.',
+    prep: 'Hoàn nguyên lọ 1.2 g với 20 mL nước cất pha tiêm, pha loãng tiếp vào 50–100 mL NaCl 0.9% (KHÔNG pha vào Glucose 5%). Truyền TM trong 30 phút.',
+    infusionMin: 30,
+    notes: 'Không đạt nồng độ điều trị tại dịch não tủy. Dạng uống tỷ lệ 7:1 (875/125 mg) ít gây tiêu chảy hơn.'
+  },
+  {
+    id: 'amp_sulb', name: 'Ampicillin / Sulbactam', routes: ['IV'], class: 'pen',
+    bugs: ['mssa', 'strep', 'entero', 'ecoli', 'anaer', 'acineto'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'G', ecoli:'V', esbl:'N', cre:'N', pseudo:'N', acineto:'V', atyp:'N', anaer:'G', burk:'N' },
+    doseNormal: '1.5–3 g mỗi 6 giờ. Nhiễm Acinetobacter đa kháng: có thể dùng tới 9 g Sulbactam/ngày (truyền kéo dài 4 giờ).',
+    doseRenal: 'CrCl 15–29: 1.5–3 g mỗi 12 giờ. CrCl 5–14: 1.5–3 g mỗi 24 giờ.',
+    doseRrt: 'IHD: 1.5–3 g mỗi 24 giờ, dùng sau buổi lọc máu. CRRT: 3 g mỗi 8–12 giờ.',
+    prep: 'Hoàn nguyên lọ 1.5 g với 3.2 mL nước cất pha tiêm, pha loãng vào 50–100 mL NaCl 0.9%. Truyền TM trong 15–30 phút (hoặc 4 giờ nếu điều trị Acinetobacter).',
+    infusionMin: 30,
+    notes: 'Sulbactam có hoạt tính nội tại trên Acinetobacter baumannii ngay cả khi kháng Carbapenem.'
+  },
+  {
+    id: 'pip_tazo', name: 'Piperacillin / Tazobactam', routes: ['IV'], class: 'pen',
+    bugs: ['mssa', 'strep', 'entero', 'ecoli', 'pseudo', 'anaer'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'G', ecoli:'G', esbl:'V', cre:'N', pseudo:'G', acineto:'N', atyp:'N', anaer:'G', burk:'N' },
+    doseNormal: '4.5 g mỗi 6–8 giờ. Nhiễm khuẩn nặng / Pseudomonas: 4.5 g mỗi 6 giờ hoặc truyền kéo dài 3–4 giờ mỗi 8 giờ.',
+    doseRenal: 'CrCl 20–40: 2.25 g mỗi 6 giờ (hoặc 4.5 g mỗi 8 giờ). CrCl < 20: 2.25 g mỗi 8 giờ.',
+    doseRrt: 'IHD: 2.25 g mỗi 12 giờ + bổ sung 0.75 g sau lọc máu. CRRT: 4.5 g mỗi 8 giờ.',
+    prep: 'Hoàn nguyên lọ 4.5 g với 20 mL NaCl 0.9% hoặc nước cất, pha tiếp vào 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền 30 phút (hoặc 3–4 giờ tối ưu PK/PD).',
+    infusionMin: 30,
+    notes: 'Không ưu tiên dùng cho nhiễm khuẩn huyết nặng do E. coli/Klebsiella sinh ESBL (thử nghiệm MERINO cho thấy Meropenem vượt trội hơn). Thận trọng tăng độc tính thận khi phối hợp Vancomycin.'
+  },
+  {
+    id: 'cefazolin', name: 'Cefazolin', routes: ['IV'], class: 'ceph',
+    bugs: ['mssa', 'strep', 'ecoli'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'N', ecoli:'V', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: '1–2 g mỗi 8 giờ (Nhiễm khuẩn huyết MSSA: 2 g mỗi 8 giờ).',
+    doseRenal: 'CrCl 35–54: 1–2 g mỗi 8–12 giờ. CrCl 11–34: 0.5–1 g mỗi 12 giờ. CrCl ≤ 10: 0.5–1 g mỗi 24 giờ.',
+    doseRrt: 'IHD: 1–2 g sau mỗi buổi lọc máu (3 lần/tuần). CRRT: 1–2 g mỗi 12 giờ.',
+    prep: 'Hoàn nguyên lọ 1 g với 2.5–10 mL nước cất, pha loãng trong 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền trong 15–30 phút.',
+    infusionMin: 30,
+    notes: 'Thuốc lựa chọn hàng đầu cho nhiễm khuẩn nặng do MSSA (vượt trội Vancomycin về hiệu quả diệt khuẩn).'
+  },
+  {
+    id: 'cefuroxime', name: 'Cefuroxime', routes: ['IV', 'PO'], class: 'ceph',
+    bugs: ['mssa', 'strep', 'ecoli'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'N', ecoli:'G', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: 'IV: 0.75–1.5 g mỗi 8 giờ | Uống (Cefuroxime axetil): 250–500 mg mỗi 12 giờ (uống ngay sau ăn).',
+    doseRenal: 'CrCl 10–20: IV 750 mg mỗi 12 giờ. CrCl < 10: IV 750 mg mỗi 24 giờ.',
+    doseRrt: 'IHD: 750 mg mỗi 24 giờ, bổ sung 1 liều sau lọc máu. CRRT: 750 mg mỗi 12 giờ.',
+    prep: 'Hoàn nguyên lọ 750 mg với 6–8 mL nước cất, pha loãng trong 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền 15–30 phút.',
+    infusionMin: 30,
+    notes: 'Dạng uống Cefuroxime axetil cần uống cùng thức ăn để tăng sinh khả dụng.'
+  },
+  {
+    id: 'ceftriaxone', name: 'Ceftriaxone', routes: ['IV'], class: 'ceph',
+    bugs: ['mssa', 'strep', 'ecoli'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'N', ecoli:'G', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: '1–2 g mỗi 24 giờ. Viêm màng não / Viêm nội tâm mạc: 2 g mỗi 12 giờ.',
+    doseRenal: 'Không cần chỉnh liều theo chức năng thận (thải trừ kép qua mật và thận).',
+    doseRrt: 'Không cần chỉnh liều, không cần bổ sung sau lọc máu.',
+    prep: 'Pha 1–2 g trong 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền trong 30 phút. CHỐNG CHỈ ĐỊNH pha hoặc truyền chung dây với dung dịch chứa Calci (Ringer Lactat).',
+    infusionMin: 30,
+    notes: 'Thấm tốt vào dịch não tủy ở liều cao 2 g mỗi 12 giờ. Không phủ Pseudomonas hay Enterococcus.'
+  },
+  {
+    id: 'ceftazidime', name: 'Ceftazidime', routes: ['IV'], class: 'ceph',
+    bugs: ['ecoli', 'pseudo', 'burk'],
+    spec: { mssa:'V', mrsa:'N', strep:'V', entero:'N', ecoli:'G', esbl:'N', cre:'N', pseudo:'G', acineto:'N', atyp:'N', anaer:'N', burk:'G' },
+    doseNormal: '2 g mỗi 8 giờ (Whitmore tấn công: 2 g mỗi 6–8 giờ, tối đa 6–8 g/ngày).',
+    doseRenal: 'CrCl 31–50: 2 g mỗi 12 giờ. CrCl 16–30: 2 g mỗi 24 giờ. CrCl 6–15: 1 g mỗi 24 giờ.',
+    doseRrt: 'IHD: 1 g tải, sau đó 1 g sau mỗi lần lọc máu. CRRT: 2 g mỗi 12 giờ.',
+    prep: 'Hoàn nguyên lọ 2 g với 10 mL nước cất (có sủi bọt khí CO2, đợi trong mới pha tiếp), pha loãng trong 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền 30 phút.',
+    infusionMin: 30,
+    notes: 'Hoạt tính yếu trên tụ cầu/liên cầu. Là kháng sinh lựa chọn hàng đầu giai đoạn tấn công bệnh Whitmore.'
+  },
+  {
+    id: 'cefepime', name: 'Cefepime', routes: ['IV'], class: 'ceph',
+    bugs: ['mssa', 'strep', 'ecoli', 'pseudo'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'N', ecoli:'G', esbl:'V', cre:'N', pseudo:'G', acineto:'N', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: '2 g mỗi 8–12 giờ (Sốt giảm bạch cầu hạt / VAP / Viêm màng não: 2 g mỗi 8 giờ).',
+    doseRenal: 'CrCl 30–60: 2 g mỗi 12 giờ. CrCl 11–29: 2 g mỗi 24 giờ. CrCl ≤ 10: 1 g mỗi 24 giờ.',
+    doseRrt: 'IHD: 1–2 g tải, sau đó 1 g mỗi 24 giờ (uống/truyền sau lọc). CRRT: 2 g mỗi 12 giờ.',
+    prep: 'Hoàn nguyên lọ 2 g với 10 mL nước cất hoặc NaCl 0.9%, pha loãng trong 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền 30 phút (hoặc truyền kéo dài 3 giờ).',
+    infusionMin: 30,
+    notes: 'Cảnh giác độc tính thần kinh (lú lẫn, giật cơ, trạng thái động kinh không co giật) nếu không giảm liều ở bệnh nhân suy thận.'
+  },
+  {
+    id: 'meropenem', name: 'Meropenem', routes: ['IV'], class: 'carb',
+    bugs: ['mssa', 'strep', 'entero', 'ecoli', 'esbl', 'pseudo', 'anaer', 'burk'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'V', ecoli:'G', esbl:'G', cre:'N', pseudo:'G', acineto:'V', atyp:'N', anaer:'G', burk:'G' },
+    doseNormal: '1 g mỗi 8 giờ. Viêm màng não / Nhiễm khuẩn nặng / MIC cao: 2 g mỗi 8 giờ (truyền kéo dài 3 giờ).',
+    doseRenal: 'CrCl 26–50: 1 g mỗi 12 giờ. CrCl 10–25: 500 mg mỗi 12 giờ. CrCl < 10: 500 mg mỗi 24 giờ.',
+    doseRrt: 'IHD: 500 mg mỗi 24 giờ, dùng sau lọc máu. CRRT: 1 g mỗi 8–12 giờ.',
+    prep: 'Hoàn nguyên lọ 1 g với 20 mL nước cất pha tiêm, pha loãng vào 50–100 mL NaCl 0.9% (ổn định 4 giờ ở nhiệt độ phòng; chỉ ổn định 1 giờ nếu pha Glucose 5%).',
+    infusionMin: 30,
+    notes: 'Làm giảm mạnh nồng độ Valproic acid trong máu (nguy cơ bùng phát cơn động kinh) — tránh phối hợp.'
+  },
+  {
+    id: 'ertapenem', name: 'Ertapenem', routes: ['IV'], class: 'carb',
+    bugs: ['mssa', 'strep', 'ecoli', 'esbl', 'anaer'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'N', ecoli:'G', esbl:'G', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'G', burk:'V' },
+    doseNormal: '1 g mỗi 24 giờ.',
+    doseRenal: 'CrCl ≤ 30 mL/phút: 500 mg mỗi 24 giờ.',
+    doseRrt: 'IHD: 500 mg mỗi 24 giờ (nếu truyền trong vòng 6 giờ trước lọc máu, bổ sung 150 mg sau lọc). CRRT: 500 mg–1 g mỗi 24 giờ.',
+    prep: 'Hoàn nguyên lọ 1 g với 10 mL nước cất hoặc NaCl 0.9%, chuyển vào 50 mL NaCl 0.9% (KHÔNG dùng Glucose 5%). Truyền trong 30 phút.',
+    infusionMin: 30,
+    notes: 'KHÔNG phủ Pseudomonas aeruginosa và Acinetobacter baumannii. Rất hữu ích để xuống thang ESBL ngoại trú hoặc 1 lần/ngày.'
+  },
+  {
+    id: 'levofloxacin', name: 'Levofloxacin', routes: ['IV', 'PO'], class: 'fq',
+    bugs: ['mssa', 'strep', 'ecoli', 'pseudo', 'atyp'],
+    spec: { mssa:'G', mrsa:'N', strep:'G', entero:'V', ecoli:'G', esbl:'V', cre:'N', pseudo:'G', acineto:'V', atyp:'G', anaer:'N', burk:'V' },
+    doseNormal: 'IV / Uống: 500–750 mg mỗi 24 giờ (Viêm phổi bệnh viện / Pseudomonas: 750 mg mỗi 24 giờ).',
+    doseRenal: 'Với phác đồ 750 mg: CrCl 20–49: 750 mg mỗi 48 giờ. CrCl 10–19: 750 mg tải, sau đó 500 mg mỗi 48 giờ.',
+    doseRrt: 'IHD: 750 mg tải, sau đó 500 mg mỗi 48 giờ (không cần liều bổ sung sau lọc). CRRT: 750 mg tải, sau đó 500 mg mỗi 24–48 giờ.',
+    prep: 'Chai pha sẵn 500 mg/100 mL hoặc 750 mg/150 mL. Truyền chậm tối thiểu 60 phút (500 mg) hoặc 90 phút (750 mg) để tránh tụt huyết áp.',
+    infusionMin: 60,
+    notes: 'Sinh khả dụng đường uống ~99% (tương đương truyền tĩnh mạch). Tránh uống cùng sắt, kẽm, calci, antacid trong vòng 2 giờ.'
+  },
+  {
+    id: 'ciprofloxacin', name: 'Ciprofloxacin', routes: ['IV', 'PO'], class: 'fq',
+    bugs: ['ecoli', 'pseudo'],
+    spec: { mssa:'V', mrsa:'N', strep:'N', entero:'N', ecoli:'G', esbl:'V', cre:'N', pseudo:'G', acineto:'V', atyp:'G', anaer:'N', burk:'V' },
+    doseNormal: 'IV: 400 mg mỗi 8–12 giờ | Uống: 500–750 mg mỗi 12 giờ.',
+    doseRenal: 'CrCl < 30 mL/phút: IV 400 mg mỗi 18–24 giờ | Uống 250–500 mg mỗi 18–24 giờ.',
+    doseRrt: 'IHD: IV 400 mg mỗi 24 giờ (uống/truyền sau lọc). CRRT: IV 400 mg mỗi 12 giờ.',
+    prep: 'Chai pha sẵn 200 mg/100 mL hoặc 400 mg/200 mL. Truyền TM trong 60 phút.',
+    infusionMin: 60,
+    notes: 'Phủ Gram âm và Pseudomonas tốt nhưng KHÔNG dùng đơn trị cho viêm phổi cộng đồng vì phủ phế cầu kém.'
+  },
+  {
+    id: 'amikacin', name: 'Amikacin', routes: ['IV'], class: 'ag',
+    bugs: ['ecoli', 'esbl', 'cre', 'pseudo'],
+    spec: { mssa:'V', mrsa:'N', strep:'N', entero:'N', ecoli:'G', esbl:'G', cre:'V', pseudo:'G', acineto:'V', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: '15–20 mg/kg mỗi 24 giờ (tính theo cân nặng lý tưởng IBW, hoặc AdjBW nếu béo phì).',
+    doseRenal: 'CrCl 40–59: 15 mg/kg mỗi 36 giờ. CrCl 20–39: 15 mg/kg mỗi 48 giờ. CrCl < 20: 7.5 mg/kg tải, định lượng nồng độ đáy (TDM) trước khi cho liều kế tiếp.',
+    doseRrt: 'IHD: 7.5 mg/kg sau mỗi buổi lọc máu (theo dõi nồng độ thuốc). CRRT: 15 mg/kg mỗi 24–48 giờ theo TDM.',
+    prep: 'Pha tổng liều vào 100–200 mL NaCl 0.9% hoặc Glucose 5%. Truyền TM trong 30–60 phút.',
+    infusionMin: 45,
+    notes: 'Thấm kém vào nhu mô phổi và dịch não tủy. KHÔNG dùng đơn trị cho nhiễm khuẩn ngoài đường tiết niệu.'
+  },
+  {
+    id: 'vancomycin', name: 'Vancomycin', routes: ['IV'], class: 'glyco',
+    bugs: ['mssa', 'mrsa', 'strep', 'entero'],
+    spec: { mssa:'G', mrsa:'G', strep:'G', entero:'G', ecoli:'N', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'V', burk:'N' },
+    doseNormal: 'Liều tải 25–30 mg/kg (nếu nhiễm nặng), duy trì 15–20 mg/kg mỗi 8–12 giờ. Mục tiêu AUC/MIC 400–600 (hoặc Cmin 15–20 µg/mL với nhiễm nặng).',
+    doseRenal: 'CrCl 20–49: 15 mg/kg mỗi 24 giờ. CrCl < 20: 15–20 mg/kg tải, định lượng Cmin trước liều tiếp theo (khi Cmin < 15 µg/mL).',
+    doseRrt: 'IHD: 15–20 mg/kg tải, sau đó 500–1000 mg cuối mỗi buổi lọc máu. CRRT: 15 mg/kg mỗi 12 giờ, chỉnh theo TDM.',
+    prep: 'Hoàn nguyên lọ 500 mg với 10 mL nước cất, pha loãng nồng độ tối đa ≤ 5 mg/mL (1 g pha trong ít nhất 200 mL NaCl 0.9% hoặc Glucose 5%). Truyền chậm ≥ 60–90 phút (không quá 10–15 mg/phút) để tránh hội chứng đỏ da (Red Man).',
+    infusionMin: 90,
+    notes: 'Chỉ tác dụng trên vi khuẩn Gram dương. Dạng uống KHÔNG hấp thu (chỉ dùng điều trị viêm đại tràng do C. difficile).'
+  },
+  {
+    id: 'linezolid', name: 'Linezolid', routes: ['IV', 'PO'], class: 'oxa',
+    bugs: ['mssa', 'mrsa', 'strep', 'entero'],
+    spec: { mssa:'G', mrsa:'G', strep:'G', entero:'G', ecoli:'N', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'V', burk:'N' },
+    doseNormal: 'IV / Uống: 600 mg mỗi 12 giờ.',
+    doseRenal: 'Không cần chỉnh liều ở bệnh nhân suy thận.',
+    doseRrt: 'IHD: Dùng sau lọc máu (khoảng 30% thuốc bị thải qua lọc máu). CRRT: 600 mg mỗi 12 giờ.',
+    prep: 'Túi dịch truyền pha sẵn 600 mg/300 mL. Truyền TM trong 30–120 phút. Dạng uống sinh khả dụng 100%.',
+    infusionMin: 60,
+    notes: 'Thấm rất tốt vào biểu mô phế nang (ưu thế trong viêm phổi MRSA). Theo dõi công thức máu hàng tuần (nguy cơ giảm tiểu cầu nếu dùng > 14 ngày) và hội chứng Serotonin nếu dùng cùng thuốc chống trầm cảm.'
+  },
+  {
+    id: 'clindamycin', name: 'Clindamycin', routes: ['IV', 'PO'], class: 'linc',
+    bugs: ['mssa', 'mrsa', 'strep', 'anaer'],
+    spec: { mssa:'G', mrsa:'V', strep:'G', entero:'N', ecoli:'N', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'G', burk:'N' },
+    doseNormal: 'IV: 600–900 mg mỗi 8 giờ | Uống: 300–450 mg mỗi 6–8 giờ.',
+    doseRenal: 'Không cần chỉnh liều ở bệnh nhân suy thận.',
+    doseRrt: 'Không cần chỉnh liều.',
+    prep: 'Pha 600–900 mg trong 50–100 mL NaCl 0.9% hoặc Glucose 5% (nồng độ ≤ 18 mg/mL). Truyền trong 20–30 phút (không truyền bolus nhanh vì nguy cơ ngừng tim).',
+    infusionMin: 30,
+    notes: 'Ức chế tổng hợp độc tố vi khuẩn (rất hữu ích trong viêm cân hoại tử, hội chứng sốc nhiễm độc). Nguy cơ cao viêm đại tràng giả mạc.'
+  },
+  {
+    id: 'metronidazole', name: 'Metronidazole', routes: ['IV', 'PO'], class: 'nitro',
+    bugs: ['anaer'],
+    spec: { mssa:'N', mrsa:'N', strep:'N', entero:'N', ecoli:'N', esbl:'N', cre:'N', pseudo:'N', acineto:'N', atyp:'N', anaer:'G', burk:'N' },
+    doseNormal: 'IV / Uống: 500 mg mỗi 8 giờ.',
+    doseRenal: 'Không cần chỉnh liều khi suy thận (giảm 50% liều nếu suy gan nặng Child-Pugh C).',
+    doseRrt: 'IHD: 500 mg mỗi 8 giờ (nên uống/truyền sau lọc). CRRT: 500 mg mỗi 8 giờ.',
+    prep: 'Chai pha sẵn 500 mg/100 mL. Truyền TM trong 30–60 phút.',
+    infusionMin: 30,
+    notes: 'Không cần phối hợp thêm Metronidazole nếu phác đồ đã có Carbapenem, Piperacillin/Tazobactam hoặc Amoxicillin/Clavulanate.'
+  },
+  {
+    id: 'tmp_smx', name: 'Trimethoprim / Sulfamethoxazole (Co-trimoxazole)', routes: ['IV', 'PO'], class: 'sulfa',
+    bugs: ['mssa', 'mrsa', 'ecoli', 'burk'],
+    spec: { mssa:'G', mrsa:'G', strep:'V', entero:'N', ecoli:'G', esbl:'V', cre:'N', pseudo:'N', acineto:'V', atyp:'N', anaer:'N', burk:'G' },
+    doseNormal: 'Uống thông thường (UTI): 160/800 mg mỗi 12 giờ. Whitmore duy trì: 320/1600 mg mỗi 12 giờ (cân nặng > 60 kg) hoặc 240/1200 mg mỗi 12 giờ (40–60 kg).',
+    doseRenal: 'CrCl 15–30: Giảm 50% liều. CrCl < 15: Tránh dùng (hoặc giảm 50% nếu bắt buộc).',
+    doseRrt: 'IHD: 5–10 mg/kg (tính theo TMP) mỗi 24 giờ sau lọc máu. CRRT: 5–7.5 mg/kg mỗi 12 giờ.',
+    prep: 'Mỗi ống 80/400 mg (5 mL) phải pha loãng trong ít nhất 75–125 mL Glucose 5% (hoặc NaCl 0.9% nếu hạn chế dịch, ổn định trong 2 giờ). Truyền trong 60–90 phút.',
+    infusionMin: 60,
+    notes: 'Lựa chọn hàng đầu giai đoạn duy trì bệnh Whitmore (3–6 tháng). Theo dõi Kali máu và Creatinin.'
+  },
+  {
+    id: 'doxycycline', name: 'Doxycycline', routes: ['PO', 'IV'], class: 'tetra',
+    bugs: ['mssa', 'mrsa', 'atyp', 'burk'],
+    spec: { mssa:'G', mrsa:'G', strep:'V', entero:'N', ecoli:'V', esbl:'N', cre:'N', pseudo:'N', acineto:'V', atyp:'G', anaer:'V', burk:'G' },
+    doseNormal: '100 mg mỗi 12 giờ (Ngày đầu có thể tải 200 mg chia 1–2 lần).',
+    doseRenal: 'Không cần chỉnh liều ở bệnh nhân suy thận.',
+    doseRrt: 'Không cần chỉnh liều.',
+    prep: 'Viên uống: uống với nhiều nước ở tư thế đứng/ngồi thẳng ít nhất 30 phút trước khi nằm để tránh loét thực quản.',
+    infusionMin: 60,
+    notes: 'Lựa chọn thay thế giai đoạn duy trì bệnh Whitmore khi dị ứng hoặc không dung nạp Co-trimoxazole.'
+  },
+  {
+    id: 'colistin', name: 'Colistin (Colistimethate sodium - CMS)', routes: ['IV'], class: 'poly',
+    bugs: ['cre', 'pseudo', 'acineto'],
+    spec: { mssa:'N', mrsa:'N', strep:'N', entero:'N', ecoli:'G', esbl:'G', cre:'G', pseudo:'G', acineto:'G', atyp:'N', anaer:'N', burk:'N' },
+    doseNormal: 'Liều tải: 9 triệu IU (300 mg CBA). Duy trì: 4.5 triệu IU mỗi 12 giờ (theo Đồng thuận Quốc tế Polymyxin).',
+    doseRenal: 'CrCl 50–79: 3.5–4.5 triệu IU mỗi 12 giờ. CrCl 30–49: 2.5–3.5 triệu IU mỗi 12 giờ. CrCl 10–29: 2–2.5 triệu IU mỗi 12 giờ.',
+    doseRrt: 'IHD: 2 triệu IU mỗi 12 giờ + bổ sung 1.5 triệu IU sau lọc máu. CRRT: 4.5–6.5 triệu IU mỗi 12 giờ.',
+    prep: 'Hoàn nguyên nhẹ nhàng (tránh lắc mạnh tạo bọt) với 2–10 mL NaCl 0.9%, pha loãng vào 50–100 mL NaCl 0.9% hoặc Glucose 5%. Truyền TM trong 30–60 phút.',
+    infusionMin: 45,
+    notes: 'Lưu ý quy đổi đơn vị: 1 triệu IU CMS ≈ 80 mg CMS ≈ 33.3 mg hoạt chất Colistin base (CBA). Độc tính thận cao.'
+  }
+];
+
+const INTERACTIONS = [
+  {
+    pair: 'Vancomycin + Piperacillin / Tazobactam',
+    type: 'Tương tác dược lực học (Tăng độc tính thận)',
+    severity: 'Cao',
+    detail: 'Phối hợp đồng thời làm tăng nguy cơ tổn thương thận cấp (AKI) gấp 2–3 lần so với dùng Vancomycin đơn độc hoặc phối hợp với Cefepime/Meropenem.',
+    action: 'Nếu cần phủ cả MRSA và Pseudomonas, ưu tiên phối hợp Vancomycin + Cefepime hoặc Meropenem. Nếu bắt buộc dùng chung, theo dõi Creatinin máu hàng ngày và định lượng nồng độ Vancomycin.'
+  },
+  {
+    pair: 'Ceftriaxone + Dung dịch chứa Calci (Ringer Lactat, Calci clorid, Dinh dưỡng tĩnh mạch)',
+    type: 'Tương kỵ vật lý (Kết tủa muối Ceftriaxone-Calci)',
+    severity: 'Chống chỉ định pha chung',
+    detail: 'Gây kết tủa tinh thể không tan trong lòng mạch, đặc biệt nguy hiểm gây thuyên tắc phổi/thận ở trẻ sơ sinh và bệnh nhân nặng.',
+    action: 'Tuyệt đối không hoàn nguyên hoặc pha loãng Ceftriaxone bằng Ringer Lactat. Ở người lớn, phải tráng dây truyền kỹ bằng NaCl 0.9% giữa hai lần truyền.'
+  },
+  {
+    pair: 'Meropenem (các Carbapenem) + Valproic acid / Natri valproat',
+    type: 'Tương tác dược động học nghiêm trọng',
+    severity: 'Tránh phối hợp',
+    detail: 'Carbapenem ức chế enzym thủy phân glucuronid và làm giảm nồng độ Valproat huyết tương từ 60–90% chỉ trong vòng 24 giờ, gây tái phát cơn động kinh khó kiểm soát.',
+    action: 'Thay thế Carbapenem bằng kháng sinh nhóm khác nếu có thể, hoặc bổ sung thuốc chống động kinh khác (Levetiracetam) trong thời gian dùng Carbapenem.'
+  },
+  {
+    pair: 'Linezolid + Thuốc chống trầm cảm (SSRI, SNRI, TCA) hoặc Tramadol / Pethidine',
+    type: 'Tương tác dược lực học (Hội chứng Serotonin)',
+    severity: 'Cao',
+    detail: 'Linezolid là chất ức chế MAO thuận nghịch không chọn lọc; khi dùng cùng thuốc tăng Serotonin có thể gây sốt cao, kích động, rung giật cơ, rối loạn thần kinh thực vật.',
+    action: 'Ưu tiên dùng Vancomycin hoặc Daptomycin nếu bệnh nhân đang dùng SSRI. Nếu bắt buộc dùng Linezolid, ngưng SSRI và theo dõi sát dấu hiệu thần kinh.'
+  },
+  {
+    pair: 'Fluoroquinolon (Levofloxacin, Ciprofloxacin) + Ion kim loại (Sắt, Kẽm, Calci, Magie, Sucralfat)',
+    type: 'Giảm hấp thu đường uống (Tạo phức Chelat)',
+    severity: 'Trung bình – Cao',
+    detail: 'Các cation hóa trị II/III tạo phức chelat không tan với Quinolon tại đường tiêu hóa, làm giảm sinh khả dụng thuốc tới 50–80%, dẫn đến thất bại điều trị.',
+    action: 'Uống kháng sinh Quinolon cách xa các chế phẩm bổ sung khoáng chất, thuốc kháng acid (Antacid) hoặc sữa ít nhất 2 giờ trước hoặc 4–6 giờ sau.'
+  },
+  {
+    pair: 'Pantoprazole / Esomeprazole + Midazolam / Noradrenaline / Vancomycin (qua Y-site)',
+    type: 'Tương kỵ đường truyền tĩnh mạch (Y-site)',
+    severity: 'Tương kỵ tại chạc ba',
+    detail: 'Dung dịch Pantoprazole có pH kiềm mạnh (~9–10.5), dễ gây kết tủa hoặc biến đổi màu sắc khi tiếp xúc trực tiếp tại chạc ba Y-site với các thuốc có pH acid như Midazolam, Noradrenaline, Dobutamine.',
+    action: 'Truyền Pantoprazole qua đường truyền riêng biệt hoặc tráng kỹ lòng ống bằng NaCl 0.9% trước và sau khi tiêm/truyền.'
+  }
+];
+
+const VN_RESISTANCE = [
+  {
+    id: 'ecoli',
+    name: 'Escherichia coli',
+    context: 'Giám sát đa trung tâm tại Việt Nam (VINARES / Bệnh viện tuyến tỉnh & TW)',
+    rows: [
+      { abx: 'Ceftriaxone / Cefotaxime (Kháng Cephalosporin thế hệ 3 - gợi ý ESBL)', rate: '55% – 70%', note: 'Rất cao trong cả nhiễm khuẩn cộng đồng phức tạp và nội viện; không nên dùng đơn trị kinh nghiệm trong sốc nhiễm khuẩn.' },
+      { abx: 'Ciprofloxacin / Levofloxacin', rate: '50% – 68%', note: 'Tỷ lệ kháng Fluoroquinolon cao tại Việt Nam, hạn chế dùng kinh nghiệm cho viêm thận bể thận nặng.' },
+      { abx: 'Amoxicillin / Clavulanate', rate: '35% – 50%', note: 'Chỉ phù hợp nhiễm khuẩn nhẹ/trung bình hoặc xuống thang khi có kháng sinh đồ.' },
+      { abx: 'Amikacin', rate: '3% – 8%', note: 'Còn nhạy cảm rất cao; hữu ích phối hợp ngắn ngày trong nhiễm khuẩn huyết đường tiết niệu.' },
+      { abx: 'Ertapenem / Meropenem / Imipenem', rate: '1% – 4%', note: 'Vẫn duy trì độ nhạy >95%, là lựa chọn chuẩn cho nhiễm khuẩn nặng nghi ngờ E. coli sinh ESBL.' }
+    ]
+  },
+  {
+    id: 'kpneu',
+    name: 'Klebsiella pneumoniae',
+    context: 'Căn nguyên hàng đầu gây viêm phổi bệnh viện và nhiễm khuẩn huyết nội viện',
+    rows: [
+      { abx: 'Ceftriaxone / Ceftazidime', rate: '60% – 78%', note: 'Tỷ lệ sinh ESBL rất phổ biến ở các chủng phân lập tại bệnh viện.' },
+      { abx: 'Piperacillin / Tazobactam', rate: '45% – 62%', note: 'Tỷ lệ đề kháng cao ở khối Hồi sức cấp cứu.' },
+      { abx: 'Carbapenem (Meropenem / Imipenem)', rate: '25% – 45% (ICU)', note: 'Gia tăng đáng báo động các chủng CRE sinh carbapenemase (NDM, OXA-48) tại các khoa hồi sức.' },
+      { abx: 'Colistin', rate: '5% – 15%', note: 'Thường là thuốc cứu vãn cuối cùng cho CRE (cần phối hợp thuốc và hiệu chỉnh liều tải).' }
+    ]
+  },
+  {
+    id: 'acineto',
+    name: 'Acinetobacter baumannii',
+    context: 'Vi khuẩn bệnh viện đa kháng thuốc (XDR) phổ biến nhất tại các khoa Hồi sức Việt Nam',
+    rows: [
+      { abx: 'Meropenem / Imipenem', rate: '75% – 90%', note: 'Đa số chủng A. baumannii nội viện tại Việt Nam đã kháng Carbapenem (CRAB).' },
+      { abx: 'Ciprofloxacin / Levofloxacin', rate: '80% – 92%', note: 'Hầu như không còn hiệu quả điều trị kinh nghiệm.' },
+      { abx: 'Ampicillin / Sulbactam (thành phần Sulbactam)', rate: '40% – 60%', note: 'Sulbactam liều cao (6–9 g/ngày) vẫn giữ vai trò nòng cốt trong phác đồ phối hợp trị CRAB.' },
+      { abx: 'Colistin', rate: '3% – 10%', note: 'Độ nhạy còn cao nhưng thấm kém vào nhu mô phổi, cần phối hợp với Sulbactam liều cao hoặc Meropenem truyền kéo dài.' }
+    ]
+  },
+  {
+    id: 'pseudo',
+    name: 'Pseudomonas aeruginosa',
+    context: 'Viêm phổi thở máy, nhiễm khuẩn vết bỏng, nhiễm khuẩn tiết niệu có ống thông',
+    rows: [
+      { abx: 'Ceftazidime / Cefepime', rate: '30% – 45%', note: 'Vẫn là lựa chọn đầu tay tốt nếu bệnh nhân chưa phơi nhiễm kháng sinh phổ rộng gần đây.' },
+      { abx: 'Piperacillin / Tazobactam', rate: '32% – 48%', note: 'Nên truyền kéo dài 3–4 giờ để tối ưu thời gian trên MIC (fT>MIC).' },
+      { abx: 'Meropenem / Imipenem', rate: '35% – 50%', note: 'Tỷ lệ kháng Carbapenem ở mức trung bình–cao tại các tuyến bệnh viện lớn.' },
+      { abx: 'Amikacin', rate: '12% – 22%', note: 'Thường dùng phối hợp thứ hai trong giai đoạn đầu sốc nhiễm khuẩn nghi do Pseudomonas.' }
+    ]
+  },
+  {
+    id: 'saureus',
+    name: 'Staphylococcus aureus (Tụ cầu vàng)',
+    context: 'Nhiễm khuẩn da mô mềm, viêm phổi, nhiễm khuẩn huyết, viêm xương tủy',
+    rows: [
+      { abx: 'Oxacillin / Cefazolin (Tỷ lệ MRSA)', rate: '45% – 65%', note: 'Tỷ lệ MRSA cao cả trong cộng đồng và bệnh viện; cần cân nhắc phủ MRSA ngay từ đầu nếu nhiễm khuẩn nặng.' },
+      { abx: 'Clindamycin', rate: '50% – 70%', note: 'Tỷ lệ kháng cao; bắt buộc kiểm tra D-test trước khi dùng điều trị tụ cầu.' },
+      { abx: 'Co-trimoxazole (TMP/SMX)', rate: '8% – 18%', note: 'Còn nhạy cảm tốt với phần lớn chủng MRSA cộng đồng gây nhiễm khuẩn da mô mềm nhẹ.' },
+      { abx: 'Vancomycin / Linezolid / Teicoplanin', rate: '0% – <1%', note: 'Nhạy cảm gần như tuyệt đối; ưu tiên Linezolid trong viêm phổi MRSA, Vancomycin trong nhiễm khuẩn huyết.' }
+    ]
+  },
+  {
+    id: 'burk',
+    name: 'Burkholderia pseudomallei (Bệnh Whitmore)',
+    context: 'Lưu hành địa phương tại Việt Nam (đặc biệt mùa mưa, tiếp xúc bùn đất)',
+    rows: [
+      { abx: 'Ceftazidime / Meropenem', rate: '< 1% – 2%', note: 'Đề kháng tự nhiên với Gentamicin, Colistin, Ceftriaxone, Ertapenem. Luôn dùng Ceftazidime hoặc Meropenem giai đoạn tấn công (tối thiểu 10–14 ngày).' },
+      { abx: 'Co-trimoxazole (TMP/SMX)', rate: '< 2% – 5%', note: 'Thuốc chuẩn cho giai đoạn tiệt trừ/duy trì kéo dài 3–6 tháng nhằm ngăn ngừa tái phát.' }
+    ]
+  }
+];
+
+// State
+let selectedRegimen = ['ceftriaxone'];
+let activeBugs = new Set(['mssa', 'strep', 'ecoli']);
+let routeFilter = 'all';
+let allergyFilter = 'none';
+
+function init() {
+  trackVisits();
+
+  // Populate drug selects
+  const addSel = document.getElementById('addDrugSelect');
+  const doseSel = document.getElementById('doseDrugSelect');
+  DRUGS.forEach(d => {
+    addSel.add(new Option(d.name, d.id));
+    doseSel.add(new Option(d.name, d.id));
+  });
+  doseSel.value = 'meropenem';
+
+  // Bug pills
+  const bugBox = document.getElementById('bugPills');
+  BUGS.forEach(b => {
+    const el = document.createElement('div');
+    el.className = 'pill bug' + (activeBugs.has(b.id) ? ' active' : '');
+    el.textContent = b.label;
+    el.dataset.id = b.id;
+    el.onclick = () => {
+      if (activeBugs.has(b.id)) activeBugs.delete(b.id);
+      else activeBugs.add(b.id);
+      el.classList.toggle('active');
+      renderAlternatives();
+    };
+    bugBox.appendChild(el);
+  });
+
+  // VN bug select
+  const vnSel = document.getElementById('vnBugSelect');
+  VN_RESISTANCE.forEach(v => vnSel.add(new Option(v.name, v.id)));
+
+  renderRegimenChips();
+  renderAlternatives();
+  calculateDosing();
+  renderSpectrumTable();
+  renderInteractions();
+  renderVnResistance();
+}
+
+function trackVisits() {
+  const today = new Date().toISOString().slice(0, 10);
+  const total = Number(localStorage.getItem('hh_abx_total_visits') || 0) + 1;
+  const daily = JSON.parse(localStorage.getItem('hh_abx_daily_visits') || '{}');
+  daily[today] = (daily[today] || 0) + 1;
+
+  const tabStats = JSON.parse(localStorage.getItem('hh_abx_tab_stats') || '{"1. Thay thế kháng sinh":1,"2. Tra liều, Thận & Cách pha":0,"3. Phổ kháng khuẩn":0,"4. Tương tác & Tương kỵ":0,"5. Kháng thuốc tại VN":0}');
+  tabStats['1. Thay thế kháng sinh'] = (tabStats['1. Thay thế kháng sinh'] || 0) + 1;
+
+  localStorage.setItem('hh_abx_total_visits', String(total));
+  localStorage.setItem('hh_abx_daily_visits', JSON.stringify(daily));
+  localStorage.setItem('hh_abx_tab_stats', JSON.stringify(tabStats));
+
+  document.getElementById('hdrTotalVisits').textContent = total.toLocaleString('vi-VN');
+  document.getElementById('hdrTodayVisits').textContent = daily[today].toLocaleString('vi-VN');
+  document.getElementById('ftrVisits').textContent = total.toLocaleString('vi-VN');
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+
+  const label = btn.textContent.trim();
+  const tabStats = JSON.parse(localStorage.getItem('hh_abx_tab_stats') || '{}');
+  tabStats[label] = (tabStats[label] || 0) + 1;
+  localStorage.setItem('hh_abx_tab_stats', JSON.stringify(tabStats));
+}
+
+function openReportModal() {
+  const today = new Date().toISOString().slice(0, 10);
+  const total = Number(localStorage.getItem('hh_abx_total_visits') || 0);
+  const daily = JSON.parse(localStorage.getItem('hh_abx_daily_visits') || '{}');
+  const tabStats = JSON.parse(localStorage.getItem('hh_abx_tab_stats') || '{}');
+  const daysCount = Object.keys(daily).length || 1;
+
+  document.getElementById('modalKpis').innerHTML = `
+    <div class="kpi"><div class="kpi-label">Tổng lượt truy cập</div><div class="kpi-val">${total.toLocaleString('vi-VN')}</div><div class="kpi-sub">Tích lũy trên thiết bị</div></div>
+    <div class="kpi"><div class="kpi-label">Truy cập hôm nay</div><div class="kpi-val">${(daily[today] || 0).toLocaleString('vi-VN')}</div><div class="kpi-sub">${today}</div></div>
+    <div class="kpi"><div class="kpi-label">Trung bình / ngày</div><div class="kpi-val">${Math.round(total / daysCount)}</div><div class="kpi-sub">Trong ${daysCount} ngày hoạt động</div></div>
+  `;
+
+  const sortedDays = Object.keys(daily).sort().reverse().slice(0, 10);
+  document.getElementById('dailyReportBody').innerHTML = sortedDays.map(d => `
+    <tr>
+      <td>${d}</td>
+      <td><strong>${daily[d]}</strong> lượt</td>
+      <td>${d === today ? '<span class="badge badge-po">Hôm nay</span>' : 'Đã ghi nhận'}</td>
+    </tr>
+  `).join('');
+
+  document.getElementById('tabReportBody').innerHTML = Object.entries(tabStats).map(([k, v]) => `
+    <tr><td>${k}</td><td><strong>${v}</strong> lượt</td></tr>
+  `).join('');
+
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function closeReportModal() {
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+function setPill(groupId, el) {
+  document.querySelectorAll(`#${groupId} .pill`).forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  if (groupId === 'routeFilter') routeFilter = el.dataset.val;
+  if (groupId === 'allergyFilter') allergyFilter = el.dataset.val;
+  renderAlternatives();
+}
+
+function addRegimenDrug() {
+  const id = document.getElementById('addDrugSelect').value;
+  if (!selectedRegimen.includes(id)) {
+    selectedRegimen.push(id);
+    syncBugsFromRegimen();
+    renderRegimenChips();
+    renderAlternatives();
+  }
+}
+
+function removeRegimenDrug(id) {
+  selectedRegimen = selectedRegimen.filter(x => x !== id);
+  syncBugsFromRegimen();
+  renderRegimenChips();
+  renderAlternatives();
+}
+
+function syncBugsFromRegimen() {
+  activeBugs.clear();
+  selectedRegimen.forEach(id => {
+    const d = DRUGS.find(x => x.id === id);
+    if (d) d.bugs.forEach(b => activeBugs.add(b));
+  });
+  document.querySelectorAll('#bugPills .pill').forEach(p => {
+    p.classList.toggle('active', activeBugs.has(p.dataset.id));
+  });
+}
+
+function renderRegimenChips() {
+  const box = document.getElementById('selectedDrugsBox');
+  if (!selectedRegimen.length) {
+    box.innerHTML = '<span style="font-size:13px;color:var(--muted);">Chưa chọn thuốc gốc — hãy chọn vi khuẩn mục tiêu bên dưới để tìm kháng sinh phù hợp.</span>';
+    return;
+  }
+  box.innerHTML = selectedRegimen.map(id => {
+    const d = DRUGS.find(x => x.id === id);
+    return `<span class="drug-chip">${d.name} <button type="button" onclick="removeRegimenDrug('${id}')">×</button></span>`;
+  }).join('');
+}
+
+function renderAlternatives() {
+  const site = document.getElementById('siteSelect').value;
+  const noteBox = document.getElementById('siteClinicalNote');
+
+  const siteNotes = {
+    pneumonia: '<div class="alert-box alert-warn"><strong>Lưu ý Viêm phổi:</strong> Tránh dùng <em>Daptomycin</em> (bị bất hoạt bởi surfactant phế nang) và <em>Tigecycline</em> đơn trị. Cân nhắc phủ thêm vi khuẩn không điển hình nếu viêm phổi cộng đồng nặng.</div>',
+    cystitis: '<div class="alert-box alert-info"><strong>Viêm bàng quang không biến chứng:</strong> Ưu tiên kháng sinh đường uống tập trung cao tại nước tiểu (Nitrofurantoin, Fosfomycin, Amoxicillin/Clavulanate, Cefuroxime).</div>',
+    pyelo: '<div class="alert-box alert-warn"><strong>Viêm thận bể thận / NKTN phức tạp:</strong> Thuốc phải đạt nồng độ cao cả trong nhu mô thận và máu (Ceftriaxone, Ertapenem, Fluoroquinolon, Amikacin). Tránh Nitrofurantoin/Fosfomycin uống.</div>',
+    cns: '<div class="alert-box alert-danger"><strong>Viêm màng não / TKTW:</strong> Chỉ chọn kháng sinh thấm tốt qua hàng rào máu não ở liều màng não (Ceftriaxone 2g x 2, Cefepime 2g x 3, Meropenem 2g x 3, Vancomycin, Linezolid).</div>',
+    whitmore_init: '<div class="alert-box alert-danger"><strong>Whitmore giai đoạn tấn công (tối thiểu 10–14 ngày):</strong> Chỉ dùng <strong>Ceftazidime</strong> (2g mỗi 6–8 giờ) hoặc <strong>Meropenem</strong> (1–2g mỗi 8 giờ). Đề kháng tự nhiên với Ceftriaxone, Ertapenem, Gentamicin, Colistin.</div>',
+    whitmore_erad: '<div class="alert-box alert-info"><strong>Whitmore giai đoạn duy trì (3–6 tháng):</strong> Lựa chọn hàng đầu là <strong>Co-trimoxazole (TMP/SMX)</strong> uống; thay thế bằng <strong>Doxycycline</strong> hoặc <strong>Amoxicillin/Clavulanate</strong> nếu dị ứng/không dung nạp.</div>'
+  };
+  noteBox.innerHTML = siteNotes[site] || '';
+
+  const targetBugs = Array.from(activeBugs);
+  const scored = DRUGS.filter(d => !selectedRegimen.includes(d.id))
+    .filter(d => {
+      if (routeFilter !== 'all' && !d.routes.includes(routeFilter)) return false;
+      if (allergyFilter === 'pen' && d.class === 'pen') return false;
+      if (allergyFilter === 'severe' && ['pen', 'ceph', 'carb'].includes(d.class)) return false;
+      if (site === 'cns' && ['amox_clav', 'amikacin', 'clindamycin', 'doxycycline', 'colistin', 'ertapenem'].includes(d.id)) return false;
+      if (site === 'whitmore_init' && !['ceftazidime', 'meropenem'].includes(d.id)) return false;
+      if (site === 'whitmore_erad' && !['tmp_smx', 'doxycycline', 'amox_clav'].includes(d.id)) return false;
+      return true;
+    })
+    .map(d => {
+      let covered = 0;
+      let missing = [];
+      targetBugs.forEach(b => {
+        if (d.spec[b] === 'G') covered += 1;
+        else if (d.spec[b] === 'V') covered += 0.5;
+        else {
+          const bugObj = BUGS.find(x => x.id === b);
+          if (bugObj) missing.push(bugObj.label.split(' ')[0]);
+        }
+      });
+      const pct = targetBugs.length ? Math.round((covered / targetBugs.length) * 100) : 100;
+      return { drug: d, pct, missing };
+    })
+    .filter(x => x.pct > 0 || targetBugs.length === 0)
+    .sort((a, b) => b.pct - a.pct);
+
+  const box = document.getElementById('altResults');
+  if (!scored.length) {
+    box.innerHTML = '<div class="alert-box alert-warn">Không có kháng sinh đơn trị nào thỏa mãn đồng thời bộ lọc dị ứng, đường dùng và toàn bộ vi khuẩn đã chọn. Hãy cân nhắc phối hợp 2 kháng sinh (ví dụ: phủ Gram âm + phủ Gram dương/kỵ khí).</div>';
+    return;
+  }
+
+  box.innerHTML = scored.map(item => {
+    const d = item.drug;
+    const isPartial = item.pct < 100;
+    return `
+      <div class="alt-item ${isPartial ? 'warn' : ''}">
+        <div class="alt-header">
+          <div class="alt-title">${d.name}</div>
+          <div>
+            ${d.routes.map(r => `<span class="badge ${r === 'IV' ? 'badge-iv' : 'badge-po'}">${r === 'IV' ? 'Tiêm truyền IV' : 'Đường uống PO'}</span>`).join(' ')}
+            <span class="badge ${isPartial ? 'badge-warn' : 'badge-po'}">Độ phủ mục tiêu: ${item.pct}%</span>
+          </div>
+        </div>
+        <div style="font-size:13.5px;margin-bottom:4px;"><strong>Liều tham khảo:</strong> ${d.doseNormal}</div>
+        ${item.missing.length ? `<div style="font-size:12.5px;color:#92400e;"><strong>Chưa phủ tốt:</strong> ${item.missing.join(', ')} (cần phối hợp thêm nếu nghi ngờ)</div>` : ''}
+        <div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${d.notes}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function calculateDosing() {
+  const drugId = document.getElementById('doseDrugSelect').value;
+  const drug = DRUGS.find(d => d.id === drugId);
+  const age = Number(document.getElementById('ptAge').value) || 60;
+  const sex = document.getElementById('ptSex').value;
+  const wt = Number(document.getElementById('ptWeight').value) || 60;
+  const ht = Number(document.getElementById('ptHeight').value) || 165;
+  let scr = Number(document.getElementById('ptScr').value) || 1.0;
+  const unit = document.getElementById('scrUnit').value;
+  const rrt = document.getElementById('rrtMode').value;
+  const vol = Number(document.getElementById('infusionVol').value) || 100;
+  const dropFactor = Number(document.getElementById('dropFactor').value) || 20;
+
+  if (unit === 'umol') scr = scr / 88.4;
+
+  // IBW & BMI & AdjBW
+  const htInches = ht / 2.54;
+  const ibw = (sex === 'M' ? 50 : 45.5) + 2.3 * Math.max(0, htInches - 60);
+  const bmi = wt / Math.pow(ht / 100, 2);
+  let dosingWt = wt;
+  let wtLabel = 'Cân nặng thực tế (ABW)';
+  if (bmi >= 30 && wt > ibw) {
+    dosingWt = ibw + 0.4 * (wt - ibw);
+    wtLabel = 'Cân nặng hiệu chỉnh (AdjBW - Béo phì)';
+  } else if (wt < ibw) {
+    dosingWt = wt;
+    wtLabel = 'Cân nặng thực tế (ABW < IBW)';
+  }
+
+  // Cockcroft-Gault
+  let crcl = ((140 - age) * dosingWt) / (72 * scr);
+  if (sex === 'F') crcl *= 0.85;
+
+  // CKD-EPI 2021 (không hệ số chủng tộc)
+  const kappa = sex === 'F' ? 0.7 : 0.9;
+  const alpha = sex === 'F' ? -0.241 : -0.302;
+  const sexMult = sex === 'F' ? 1.012 : 1.0;
+  const ratio = scr / kappa;
+  const egfr = 142 * Math.pow(Math.min(ratio, 1), alpha) * Math.pow(Math.max(ratio, 1), -1.200) * Math.pow(0.9938, age) * sexMult;
+
+  document.getElementById('renalKpis').innerHTML = `
+    <div class="kpi">
+      <div class="kpi-label">CrCl (Cockcroft-Gault)</div>
+      <div class="kpi-val">${crcl.toFixed(1)} <span style="font-size:13px;">mL/phút</span></div>
+      <div class="kpi-sub">${wtLabel}: ${dosingWt.toFixed(1)} kg</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">eGFR (CKD-EPI 2021)</div>
+      <div class="kpi-val">${egfr.toFixed(1)} <span style="font-size:13px;">mL/phút/1.73m²</span></div>
+      <div class="kpi-sub">SCr: ${scr.toFixed(2)} mg/dL</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Chỉ số BMI &amp; IBW</div>
+      <div class="kpi-val">${bmi.toFixed(1)} <span style="font-size:13px;">kg/m²</span></div>
+      <div class="kpi-sub">IBW lý tưởng: ${ibw.toFixed(1)} kg</div>
+    </div>
+  `;
+
+  // Tốc độ truyền
+  const mins = drug.infusionMin || 30;
+  const mlPerHr = (vol / (mins / 60)).toFixed(0);
+  const dropsPerMin = ((vol * dropFactor) / mins).toFixed(0);
+
+  let activeRec = drug.doseNormal;
+  let recBadge = '<span class="badge badge-po">Chức năng thận bình thường (CrCl ≥ 50–60 mL/phút)</span>';
+  if (rrt === 'hd') {
+    activeRec = drug.doseRrt;
+    recBadge = '<span class="badge badge-danger">Đang lọc máu ngắt quãng (IHD)</span>';
+  } else if (rrt === 'crrt') {
+    activeRec = drug.doseRrt;
+    recBadge = '<span class="badge badge-danger">Đang lọc máu liên tục (CRRT)</span>';
+  } else if (crcl < 50) {
+    activeRec = drug.doseRenal;
+    recBadge = '<span class="badge badge-warn">Cần hiệu chỉnh liều suy thận (CrCl < 50 mL/phút)</span>';
+  }
+
+  document.getElementById('doseOutputCard').innerHTML = `
+    <h2>Hướng dẫn liều dùng &amp; Pha truyền: ${drug.name}</h2>
+    <div style="margin-bottom:10px;">${recBadge}</div>
+    <div class="alert-box alert-info" style="font-size:14.5px;">
+      <strong>Khuyến cáo áp dụng cho bệnh nhân này:</strong><br/>${activeRec}
+    </div>
+    <div class="grid-2">
+      <div>
+        <p style="margin:6px 0;"><strong>Liều chức năng thận bình thường:</strong><br/>${drug.doseNormal}</p>
+        <p style="margin:6px 0;"><strong>Bảng chỉnh liều suy thận:</strong><br/>${drug.doseRenal}</p>
+        <p style="margin:6px 0;"><strong>Liều lọc máu (IHD / CRRT):</strong><br/>${drug.doseRrt}</p>
+      </div>
+      <div style="background:#f8fafc;border:1px solid var(--border);border-radius:10px;padding:14px;">
+        <h3 style="margin:0 0 8px;font-size:15px;color:var(--primary-dark);">Cách hoàn nguyên, pha loãng &amp; tốc độ truyền</h3>
+        <p style="margin:0 0 10px;font-size:13.5px;">${drug.prep}</p>
+        <div style="background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:13.5px;">
+          <strong>Tính toán tốc độ với ${vol} mL dịch pha trong ${mins} phút:</strong><br/>
+          • Bơm tiêm điện / Máy truyền dịch: <strong>${mlPerHr} mL/giờ</strong><br/>
+          • Đếm giọt dây truyền (${dropFactor} giọt/mL): <strong>~${dropsPerMin} giọt/phút</strong>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:12px;margin-bottom:0;"><strong>Lưu ý lâm sàng:</strong> ${drug.notes}</p>
+  `;
+}
+
+function renderSpectrumTable() {
+  const tbl = document.getElementById('spectrumTable');
+  const head = `<thead><tr><th style="min-width:190px;">Kháng sinh</th>${BUGS.map(b => `<th>${b.label.split(' (')[0]}</th>`).join('')}</tr></thead>`;
+  const body = DRUGS.map(d => {
+    const cells = BUGS.map(b => {
+      const val = d.spec[b.id];
+      if (val === 'G') return '<td class="spec-good">Phủ tốt</td>';
+      if (val === 'V') return '<td class="spec-var">Thay đổi</td>';
+      return '<td class="spec-no">Không</td>';
+    }).join('');
+    return `<tr><td><strong>${d.name}</strong></td>${cells}</tr>`;
+  }).join('');
+  tbl.innerHTML = head + `<tbody>${body}</tbody>`;
+}
+
+function renderInteractions() {
+  const q = (document.getElementById('interSearch').value || '').toLowerCase().trim();
+  const filtered = INTERACTIONS.filter(x =>
+    !q || x.pair.toLowerCase().includes(q) || x.detail.toLowerCase().includes(q) || x.action.toLowerCase().includes(q)
+  );
+  document.getElementById('interactionList').innerHTML = filtered.map(x => `
+    <div class="alt-item warn">
+      <div class="alt-header">
+        <div class="alt-title">${x.pair}</div>
+        <div>
+          <span class="badge badge-warn">${x.type}</span>
+          <span class="badge badge-danger">${x.severity}</span>
+        </div>
+      </div>
+      <div style="font-size:13.5px;margin-bottom:6px;"><strong>Cơ chế &amp; Hậu quả:</strong> ${x.detail}</div>
+      <div style="font-size:13.5px;color:var(--primary-dark);"><strong>Xử trí dược lâm sàng:</strong> ${x.action}</div>
+    </div>
+  `).join('') || '<p style="color:var(--muted);">Không tìm thấy cặp tương tác khớp từ khóa.</p>';
+}
+
+function renderVnResistance() {
+  const id = document.getElementById('vnBugSelect').value;
+  const item = VN_RESISTANCE.find(x => x.id === id);
+  document.getElementById('vnResContent').innerHTML = `
+    <p style="font-size:13.5px;color:var(--muted);margin-top:0;"><strong>Bối cảnh:</strong> ${item.context}</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th style="width:32%;">Kháng sinh / Chỉ số</th><th style="width:18%;">Tỷ lệ kháng ước tính</th><th>Khuyến cáo &amp; Nhận định lâm sàng</th></tr>
+        </thead>
+        <tbody>
+          ${item.rows.map(r => `
+            <tr>
+              <td><strong>${r.abx}</strong></td>
+              <td><span class="badge badge-danger">${r.rate}</span></td>
+              <td>${r.note}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+init();
+</script>
+</body>
+</html>
